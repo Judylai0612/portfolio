@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="zh-Hant" data-resolution="square">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1080" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=block"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* Portfolio palette (css/style.css): Morandi grey-blue */
+      :root {
+        --ground: #f2f1ee;
+        --ground-alt: #e8e6e1;
+        --ink: #3a3a3a;
+        --ink-light: #6b6b6b;
+        --accent: #8b9daf;
+        --accent-dark: #6e8194;
+        --font-display: "Noto Sans TC", sans-serif;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--ground);
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        font-family: var(--font-display);
+        color: var(--ink);
+        overflow: hidden;
+      }
+      .clip {
+        position: absolute;
+        inset: 0;
+      }
+
+      /* Soft backdrop shapes */
+      .blob {
+        position: absolute;
+        border-radius: 50%;
+        background: var(--ground-alt);
+      }
+      #blob-a {
+        width: 760px;
+        height: 760px;
+        left: -260px;
+        top: -300px;
+      }
+      #blob-b {
+        width: 560px;
+        height: 560px;
+        right: -220px;
+        bottom: -240px;
+        background: #dfe3e7;
+      }
+
+      /* Persistent frame marks */
+      #brand {
+        position: absolute;
+        left: 64px;
+        top: 56px;
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 0.28em;
+        z-index: 20;
+      }
+      #counter {
+        position: absolute;
+        right: 64px;
+        top: 58px;
+        font-size: 28px;
+        font-weight: 500;
+        letter-spacing: 0.16em;
+        color: var(--ink-light);
+        z-index: 20;
+      }
+
+      /* Scene 1: title */
+      #intro {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        z-index: 10;
+      }
+      #intro-title {
+        display: flex;
+        font-size: 128px;
+        font-weight: 900;
+        letter-spacing: 0.04em;
+        line-height: 1.1;
+        overflow: hidden;
+        padding: 0 8px;
+      }
+      #intro-title span {
+        display: inline-block;
+      }
+      #intro-line {
+        width: 420px;
+        height: 6px;
+        margin: 36px 0 30px;
+        background: var(--accent);
+        transform-origin: left center;
+      }
+      #intro-sub {
+        font-size: 32px;
+        font-weight: 500;
+        letter-spacing: 0.5em;
+        padding-left: 0.5em;
+        color: var(--accent-dark);
+      }
+
+      /* Scene 2: cards */
+      #deck {
+        z-index: 5;
+      }
+      .card {
+        position: absolute;
+        left: 50%;
+        top: 47%;
+        width: 620px;
+        height: 620px;
+        border-radius: 22px;
+        overflow: hidden;
+        background: #fff;
+        box-shadow: 0 30px 70px rgba(58, 58, 58, 0.22);
+      }
+      .card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .caption {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 70px;
+        text-align: center;
+      }
+      .caption .cap-en {
+        font-size: 28px;
+        font-weight: 500;
+        letter-spacing: 0.32em;
+        color: #5f7080;
+      }
+      .caption .cap-zh {
+        margin-top: 8px;
+        font-size: 40px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+      }
+
+      /* Scene 3: outro */
+      #outro {
+        z-index: 10;
+      }
+      #outro-box {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 700px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      #outro-name {
+        font-size: 104px;
+        font-weight: 900;
+        letter-spacing: 0.16em;
+        padding-left: 0.16em;
+        line-height: 1.1;
+      }
+      #outro-line {
+        width: 120px;
+        height: 5px;
+        margin: 26px 0 22px;
+        background: var(--accent);
+      }
+      #outro-sub {
+        font-size: 30px;
+        font-weight: 500;
+        letter-spacing: 0.3em;
+        padding-left: 0.3em;
+        color: var(--ink-light);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="10"
+      data-width="1080"
+      data-height="1080"
+    >
+      <div id="backdrop" class="clip" data-start="0" data-duration="10" data-track-index="0">
+        <div id="blob-a" class="blob" data-layout-allow-overflow></div>
+        <div id="blob-b" class="blob" data-layout-allow-overflow></div>
+        <div id="brand">JUDY LAI</div>
+        <div id="counter">PORTFOLIO — SOCIAL</div>
+      </div>
+
+      <div id="intro" class="clip" data-start="0" data-duration="2.8" data-track-index="1">
+        <h1 id="intro-title">
+          <span>社</span><span>群</span><span>貼</span><span>文</span><span>設</span><span>計</span>
+        </h1>
+        <div id="intro-line"></div>
+        <p id="intro-sub">SOCIAL POST DESIGN</p>
+      </div>
+
+      <div id="deck" class="clip" data-start="2.2" data-duration="7.8" data-track-index="2">
+        <div class="card" data-layout-allow-overflow id="card-1"><img src="assets/work-social-04-ug-1.jpg" alt="" /></div>
+        <div class="card" data-layout-allow-overflow id="card-2"><img src="assets/work-social-04-ug-2.jpg" alt="" /></div>
+        <div class="card" data-layout-allow-overflow id="card-3"><img src="assets/work-social-04-ug-3.jpg" alt="" /></div>
+        <div class="card" data-layout-allow-overflow id="card-4"><img src="assets/work-social-07-banner-1.jpg" alt="" /></div>
+        <div class="card" data-layout-allow-overflow id="card-5"><img src="assets/work-social-07-banner-2.jpg" alt="" /></div>
+
+        <div class="caption" id="cap-1">
+          <p class="cap-en">UNI GREEN</p>
+          <p class="cap-zh">茉莉系列社群視覺</p>
+        </div>
+        <div class="caption" id="cap-2">
+          <p class="cap-en">AVERCASSO</p>
+          <p class="cap-zh">挑豆機產品貼文</p>
+        </div>
+      </div>
+
+      <div id="outro" class="clip" data-start="7.6" data-duration="2.4" data-track-index="3">
+        <div id="outro-box">
+          <p id="outro-name">JUDY LAI</p>
+          <div id="outro-line"></div>
+          <p id="outro-sub">GRAPHIC & SOCIAL DESIGN</p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      // ---------- Backdrop: slow drift for the whole film ----------
+      tl.fromTo("#blob-a", { x: -40, y: -30 }, { x: 60, y: 40, duration: 10, ease: "none" }, 0);
+      tl.fromTo("#blob-b", { x: 40, y: 30 }, { x: -50, y: -40, duration: 10, ease: "none" }, 0);
+      tl.from(["#brand", "#counter"], { opacity: 0, y: -16, duration: 0.6, ease: "power2.out", stagger: 0.1 }, 0.1);
+
+      // ---------- Scene 1: title (0 – 2.8s) ----------
+      tl.from("#intro-title span", { yPercent: 110, duration: 0.7, ease: "power4.out", stagger: 0.07 }, 0.2);
+      tl.from("#intro-line", { scaleX: 0, duration: 0.8, ease: "power3.inOut" }, 0.6);
+      tl.from("#intro-sub", { opacity: 0, y: 24, scale: 1.15, duration: 0.9, ease: "power3.out" }, 0.8);
+      tl.to("#intro-title span", { yPercent: -110, duration: 0.45, ease: "power3.in", stagger: 0.04 }, 2.15);
+      tl.to("#intro-line", { scaleX: 0, transformOrigin: "right center", duration: 0.45, ease: "power3.in" }, 2.2);
+      tl.to("#intro-sub", { opacity: 0, y: -20, duration: 0.4, ease: "power2.in" }, 2.25);
+
+      // ---------- Scene 2: cards land one by one (2.2 – 7.6s) ----------
+      const cards = ["#card-1", "#card-2", "#card-3", "#card-4", "#card-5"];
+      // Where each card rests in the stack once a newer one lands on top
+      const stackRot = [-7, 5, -3, 6, 0];
+      const landAt = [2.5, 3.4, 4.3, 5.4, 6.3];
+
+      gsap.set(cards, { xPercent: -50, yPercent: -50 });
+      cards.forEach((c, i) => {
+        const fromLeft = i % 2 === 0;
+        tl.fromTo(
+          c,
+          { x: fromLeft ? -900 : 900, y: 160, rotation: fromLeft ? -24 : 24, scale: 0.9 },
+          { x: 0, y: 0, rotation: 0, scale: 1, duration: 0.75, ease: "power3.out" },
+          landAt[i]
+        );
+        // When the next card arrives, this one settles back into the pile
+        if (i < cards.length - 1) {
+          tl.to(c, { rotation: stackRot[i], scale: 0.94, duration: 0.6, ease: "power2.out" }, landAt[i + 1] + 0.1);
+        }
+      });
+
+      // Captions: brand per group of cards
+      tl.fromTo("#cap-1", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 2.75);
+      tl.to("#cap-1", { opacity: 0, y: -20, duration: 0.35, ease: "power2.in" }, 5.05);
+      tl.fromTo("#cap-2", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 5.4);
+      tl.to("#cap-2", { opacity: 0, y: -20, duration: 0.35, ease: "power2.in" }, 7.35);
+
+      // Fan the pile out across the top for the outro
+      const fanX = [-330, -165, 0, 165, 330];
+      const fanR = [-12, -6, 0, 6, 12];
+      const fanY = [40, 10, 0, 10, 40];
+      cards.forEach((c, i) => {
+        tl.to(
+          c,
+          { x: fanX[i], y: -180 + fanY[i], rotation: fanR[i], scale: 0.5, duration: 0.9, ease: "power3.inOut" },
+          7.3 + i * 0.04
+        );
+      });
+
+      // ---------- Scene 3: outro (7.6 – 10s) ----------
+      tl.from("#outro-name", { opacity: 0, y: 50, duration: 0.7, ease: "power3.out" }, 7.7);
+      tl.from("#outro-line", { scaleX: 0, duration: 0.6, ease: "power3.inOut" }, 7.9);
+      tl.from("#outro-sub", { opacity: 0, y: 20, duration: 0.5, ease: "power2.out" }, 7.85);
+      // gentle breathing on the fan to keep the last frames alive
+      tl.to("#deck .card", { y: "-=12", duration: 1.6, ease: "sine.inOut", stagger: 0.08 }, 8.25);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
